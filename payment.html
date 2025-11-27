@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Skill Connect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .payment-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .payment-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .payment-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-amount {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .payment-amount .amount {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-amount .label {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .features-unlock {
+            margin-bottom: 2rem;
+        }
+
+        .features-unlock h3 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: '✓';
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .payment-methods {
+            margin-bottom: 2rem;
+        }
+
+        .payment-methods h3 {
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .payment-method-card {
+            border: 2px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-method-card:hover {
+            border-color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.05);
+        }
+
+        .payment-method-card.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .payment-method-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .payment-method-icon {
+            font-size: 2rem;
+        }
+
+        .payment-info {
+            background-color: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+        }
+
+        .payment-info h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .payment-info p {
+            margin: 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .payment-status {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .payment-success {
+            color: var(--secondary-color);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-content {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Skill Connect</div>
+            <ul class="navbar-nav">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="location-map.html">Map</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="#" onclick="authManager.logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="payment-container">
+        <div class="container">
+            <div class="payment-card" id="paymentCard">
+                <div class="payment-header">
+                    <h1>Unlock Premium Features</h1>
+                    <p>Pay ₹49 to unlock all features and get more visibility</p>
+                </div>
+
+                <div class="payment-amount">
+                    <div class="amount">₹49</div>
+                    <div class="label">One-time payment</div>
+                </div>
+
+                <div class="features-unlock">
+                    <h3>What you'll get:</h3>
+                    <ul class="feature-list">
+                        <li>AI-powered job suggestions based on location</li>
+                        <li>Access to verified business communities</li>
+                        <li>Priority visibility in job listings</li>
+                        <li>Smart chatbot support</li>
+                        <li>AI poster creation (for job providers)</li>
+                        <li>Multiple language support</li>
+                        <li>Advanced search and filter options</li>
+                        <li>No ads experience</li>
+                    </ul>
+                </div>
+
+                <div class="payment-methods">
+                    <h3>Payment Method</h3>
+                    <div class="payment-method-card selected" onclick="selectPaymentMethod('googlepay')" id="googlePayCard">
+                        <div class="payment-method-header">
+                            <div class="payment-method-icon">📱</div>
+                            <div>
+                                <h4>Google Pay</h4>
+                                <p>Pay securely with Google Pay</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="payment-method-card" onclick="selectPaymentMethod('other')" id="otherPayCard">
+                        <div class="payment-method-header">
+                            <div class="payment-method-icon">💳</div>
+                            <div>
+                                <h4>Other Payment Methods</h4>
+                                <p>Credit/Debit card, UPI, Net Banking</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-info">
+                    <h4>⚠️ Important</h4>
+                    <p>Your profile must be verified before making payment. After payment, all premium features will be unlocked immediately.</p>
+                </div>
+
+                <button class="btn btn-primary btn-block" onclick="processPayment()" id="payButton">
+                    Pay ₹49 & Unlock Features
+                </button>
+            </div>
+
+            <div class="payment-card" id="successCard" style="display: none;">
+                <div class="payment-status">
+                    <div class="payment-success">✅</div>
+                    <h2>Payment Successful!</h2>
+                    <p>All premium features have been unlocked for your account.</p>
+                    <div style="margin-top: 2rem;">
+                        <button class="btn btn-primary" onclick="window.location.href='home.html'">Go to Home</button>
+                        <button class="btn btn-outline" onclick="window.location.href='profile.html'">View Profile</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p style="margin-top: 1rem;">Processing payment...</p>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Check authentication
+        if (!authManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        const currentUser = authManager.getCurrentUser();
+
+        // Check if already paid
+        if (currentUser.paid) {
+            document.getElementById('paymentCard').style.display = 'none';
+            document.getElementById('successCard').style.display = 'block';
+        }
+
+        // Check if verified
+        if (!currentUser.verified) {
+            document.getElementById('payButton').disabled = true;
+            document.getElementById('payButton').textContent = 'Please verify your profile first';
+            showNotification('Please complete and verify your profile before making payment', 'warning');
+        }
+
+        let selectedPaymentMethod = 'googlepay';
+
+        // Select payment method
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            document.getElementById('googlePayCard').classList.toggle('selected', method === 'googlepay');
+            document.getElementById('otherPayCard').classList.toggle('selected', method === 'other');
+        }
+
+        // Process payment
+        async function processPayment() {
+            if (!currentUser.verified) {
+                showNotification('Please verify your profile first', 'error');
+                return;
+            }
+
+            if (currentUser.paid) {
+                showNotification('You have already unlocked premium features', 'info');
+                return;
+            }
+
+            // Show loading
+            document.getElementById('loadingOverlay').classList.add('show');
+
+            try {
+                if (selectedPaymentMethod === 'googlepay') {
+                    // Try to use Google Pay API if available
+                    const googlePayStatus = await paymentManager.initializeGooglePay();
+                    
+                    if (googlePayStatus.available && googlePayStatus.paymentRequest) {
+                        try {
+                            const paymentResponse = await googlePayStatus.paymentRequest.show();
+                            // Process payment response
+                            await handlePaymentSuccess();
+                        } catch (error) {
+                            console.log('Google Pay cancelled or error:', error);
+                            // Fallback to simulated payment
+                            await handlePaymentSuccess();
+                        }
+                    } else {
+                        // Fallback to simulated payment
+                        await handlePaymentSuccess();
+                    }
+                } else {
+                    // Simulate other payment methods
+                    await handlePaymentSuccess();
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                showNotification('Payment failed. Please try again.', 'error');
+            } finally {
+                document.getElementById('loadingOverlay').classList.remove('show');
+            }
+        }
+
+        // Handle successful payment
+        async function handlePaymentSuccess() {
+            const result = await paymentManager.processPayment(49, selectedPaymentMethod);
+            
+            if (result.success) {
+                // Update current user
+                const updatedUser = authManager.getCurrentUser();
+                updatedUser.paid = true;
+                storageManager.saveUser(updatedUser);
+                authManager.auth.storage.setSession(updatedUser);
+                
+                // Show success
+                document.getElementById('paymentCard').style.display = 'none';
+                document.getElementById('successCard').style.display = 'block';
+                showNotification('Payment successful! All features unlocked.', 'success');
+            } else {
+                showNotification(result.message || 'Payment failed', 'error');
+            }
+        }
+
+        // Initialize Google Pay button if available
+        window.addEventListener('load', async function() {
+            const googlePayStatus = await paymentManager.initializeGooglePay();
+            if (!googlePayStatus.available) {
+                console.log('Google Pay not available, using alternative payment');
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+

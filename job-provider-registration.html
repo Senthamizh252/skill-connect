@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Provider Registration - Skill COnnect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/registration.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Skill Connect</div>
+        </div>
+    </nav>
+
+    <div class="registration-container">
+        <div class="container">
+            <div class="registration-header">
+                <h1>Job Provider Registration</h1>
+                <p>Complete your business profile to start hiring</p>
+            </div>
+
+            <form id="jobProviderForm" class="registration-form">
+                <!-- Business Information -->
+                <div class="form-section">
+                    <h3 class="section-title">Business Information</h3>
+                    <div class="form-group">
+                        <label for="businessName" class="form-label">Business/Company Name *</label>
+                        <input type="text" id="businessName" name="businessName" class="form-control" required placeholder="Enter your business name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessAddress" class="form-label">Business Address *</label>
+                        <textarea id="businessAddress" name="businessAddress" class="form-control" required placeholder="Enter complete business address"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="businessCity" class="form-label">City *</label>
+                            <input type="text" id="businessCity" name="businessCity" class="form-control" required placeholder="Enter city">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="businessState" class="form-label">State *</label>
+                            <input type="text" id="businessState" name="businessState" class="form-control" required placeholder="Enter state">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Details -->
+                <div class="form-section">
+                    <h3 class="section-title">Job Details</h3>
+                    <div class="form-group">
+                        <label for="jobType" class="form-label">Type of Job Offered *</label>
+                        <select id="jobType" name="jobType" class="form-control" required>
+                            <option value="">Select Job Type</option>
+                            <option value="construction">Construction</option>
+                            <option value="plumbing">Plumbing</option>
+                            <option value="electrical">Electrical</option>
+                            <option value="carpentry">Carpentry</option>
+                            <option value="painting">Painting</option>
+                            <option value="masonry">Masonry</option>
+                            <option value="welding">Welding</option>
+                            <option value="automotive">Automotive/Mechanic</option>
+                            <option value="driving">Driving/Transportation</option>
+                            <option value="gardening">Gardening/Landscaping</option>
+                            <option value="security">Security</option>
+                            <option value="cleaning">Cleaning/Housekeeping</option>
+                            <option value="cooking">Cooking/Catering</option>
+                            <option value="factory">Factory Work</option>
+                            <option value="warehouse">Warehouse/Logistics</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hiringMode" class="form-label">Hiring Mode *</label>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="hiringMode" value="full-time" required>
+                                <span>Full-Time</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="hiringMode" value="part-time" required>
+                                <span>Part-Time</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="hiringMode" value="contract" required>
+                                <span>Contract</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="hiringMode" value="both" required>
+                                <span>Both (Full-Time & Part-Time)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobDescription" class="form-label">Job Description</label>
+                        <textarea id="jobDescription" name="jobDescription" class="form-control" placeholder="Describe the job requirements, responsibilities, and expectations..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h3 class="section-title">Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactPhone" class="form-label">Phone Number *</label>
+                            <input type="tel" id="contactPhone" name="contactPhone" class="form-control" required placeholder="Enter 10-digit phone number" maxlength="10" pattern="[0-9]{10}">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail" class="form-label">Contact Email *</label>
+                            <input type="email" id="contactEmail" name="contactEmail" class="form-control" required placeholder="Enter contact email">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alternatePhone" class="form-label">Alternate Phone (Optional)</label>
+                        <input type="tel" id="alternatePhone" name="alternatePhone" class="form-control" placeholder="Enter alternate phone number" maxlength="10">
+                    </div>
+                </div>
+
+                <!-- Additional Information -->
+                <div class="form-section">
+                    <h3 class="section-title">Additional Information</h3>
+                    <div class="form-group">
+                        <label for="businessType" class="form-label">Business Type</label>
+                        <select id="businessType" name="businessType" class="form-control">
+                            <option value="">Select Business Type</option>
+                            <option value="sole-proprietorship">Sole Proprietorship</option>
+                            <option value="partnership">Partnership</option>
+                            <option value="private-limited">Private Limited</option>
+                            <option value="public-limited">Public Limited</option>
+                            <option value="llp">Limited Liability Partnership (LLP)</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="yearsInBusiness" class="form-label">Years in Business</label>
+                        <input type="number" id="yearsInBusiness" name="yearsInBusiness" class="form-control" min="0" placeholder="Enter years">
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="window.location.href='role-selection.html'">Back</button>
+                    <button type="submit" class="btn btn-primary">Submit & Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Check authentication
+        if (!authManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        const currentUser = authManager.getCurrentUser();
+
+        // Phone number validation
+        document.getElementById('contactPhone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+
+        document.getElementById('alternatePhone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/\D/g, '');
+        });
+
+        // Form submission
+        document.getElementById('jobProviderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!validateRequiredFields('jobProviderForm')) {
+                return;
+            }
+
+            // Validate phone number
+            const phone = document.getElementById('contactPhone').value.replace(/\D/g, '');
+            if (!validatePhone(phone)) {
+                showNotification('Please enter a valid 10-digit phone number', 'error');
+                return;
+            }
+
+            // Validate email
+            const email = document.getElementById('contactEmail').value;
+            if (!validateEmail(email)) {
+                showNotification('Please enter a valid email address', 'error');
+                return;
+            }
+
+            const providerData = {
+                email: currentUser.email,
+                businessName: document.getElementById('businessName').value,
+                businessAddress: document.getElementById('businessAddress').value,
+                businessCity: document.getElementById('businessCity').value,
+                businessState: document.getElementById('businessState').value,
+                jobType: document.getElementById('jobType').value,
+                hiringMode: document.querySelector('input[name="hiringMode"]:checked').value,
+                jobDescription: document.getElementById('jobDescription').value,
+                contactPhone: phone,
+                contactEmail: email,
+                alternatePhone: document.getElementById('alternatePhone').value.replace(/\D/g, ''),
+                businessType: document.getElementById('businessType').value,
+                yearsInBusiness: document.getElementById('yearsInBusiness').value,
+                createdAt: new Date().toISOString()
+            };
+
+            storageManager.saveJobProvider(providerData);
+            
+            // Verify user profile
+            authManager.verifyUser(currentUser.email);
+
+            showNotification('Profile saved successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

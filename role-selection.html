@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Role - Skill Connect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .role-selection-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .role-selection-card {
+            background-color: var(--bg-white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            padding: 3rem;
+            max-width: 900px;
+            width: 100%;
+            animation: slideUp 0.5s ease;
+        }
+
+        .role-selection-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .role-selection-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .role-selection-header p {
+            color: var(--text-light);
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .role-card {
+            background-color: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+            background-color: var(--bg-white);
+        }
+
+        .role-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-card h2 {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .role-card p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .role-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-features li {
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+        }
+
+        .role-features li::before {
+            content: '✓ ';
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="role-selection-container">
+        <div class="role-selection-card">
+            <div class="role-selection-header">
+                <h1>Choose Your Role</h1>
+                <p>Are you looking for a job or offering one?</p>
+            </div>
+
+            <div class="roles-grid">
+                <div class="role-card" id="jobSeekerCard">
+                    <div class="role-icon">🔧</div>
+                    <h2>Job Seeker</h2>
+                    <p>Looking for job opportunities</p>
+                    <ul class="role-features">
+                        <li>Find jobs near you</li>
+                        <li>AI-powered job matching</li>
+                        <li>Verified business communities</li>
+                        <li>Upload your resume</li>
+                    </ul>
+                    <button class="btn btn-primary btn-block">Continue as Job Seeker</button>
+                </div>
+
+                <div class="role-card" id="jobProviderCard">
+                    <div class="role-icon">🏢</div>
+                    <h2>Job Provider</h2>
+                    <p>Business community offering jobs</p>
+                    <ul class="role-features">
+                        <li>Post job opportunities</li>
+                        <li>Find qualified workers</li>
+                        <li>AI poster creation</li>
+                        <li>Manage hiring process</li>
+                    </ul>
+                    <button class="btn btn-secondary btn-block">Continue as Job Provider</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!authManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        // Job Seeker selection
+        document.getElementById('jobSeekerCard').addEventListener('click', function() {
+            const currentUser = authManager.getCurrentUser();
+            if (currentUser) {
+                currentUser.role = 'jobSeeker';
+                storageManager.saveUser(currentUser);
+                storageManager.setSession(currentUser);
+            }
+            window.location.href = 'job-seeker-registration.html';
+        });
+
+        // Job Provider selection
+        document.getElementById('jobProviderCard').addEventListener('click', function() {
+            const currentUser = authManager.getCurrentUser();
+            if (currentUser) {
+                currentUser.role = 'jobProvider';
+                storageManager.saveUser(currentUser);
+                storageManager.setSession(currentUser);
+            }
+            window.location.href = 'job-provider-registration.html';
+        });
+    </script>
+</body>
+</html>

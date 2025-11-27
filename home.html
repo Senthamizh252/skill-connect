@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Skill Connect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Skill Connect</div>
+            <ul class="navbar-nav">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="location-map.html">Map</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="#" onclick="authManager.logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="home-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="container">
+                <h1>Welcome to Skill Connect</h1>
+                <p>Connecting skilled workers with business communities</p>
+            </div>
+        </div>
+
+        <!-- Verification Banner -->
+        <div class="container" id="verificationBanner"></div>
+
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>App Features</h2>
+                    <p>Discover what makes our platform unique</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI-Powered Job Suggestions</h3>
+                        <p>Get personalized job recommendations based on your location, skills, and preferences</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">✅</div>
+                        <h3>Verified Communities</h3>
+                        <p>Connect with verified business communities and job seekers for trusted opportunities</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💬</div>
+                        <h3>Smart Chatbot</h3>
+                        <p>24/7 AI assistant to help you with questions, job search, and support</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🎨</div>
+                        <h3>AI Poster Creation</h3>
+                        <p>Business communities can create attractive job posters using AI technology</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🌐</div>
+                        <h3>Multiple Languages</h3>
+                        <p>Access the platform in multiple languages for better accessibility</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📍</div>
+                        <h3>Location-Based Search</h3>
+                        <p>Find jobs near you on an interactive map with real-time updates</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Quick Actions</h2>
+                </div>
+
+                <div class="actions-grid" id="quickActionsGrid">
+                    <!-- Will be populated by JavaScript based on user role -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Ads Section -->
+        <div class="ads-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Job Opportunities</h2>
+                </div>
+
+                <div class="ads-grid">
+                    <div class="ad-card">
+                        <div style="text-align: left;">
+                            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">🏗️ Construction Worker</h3>
+                            <p style="color: var(--text-dark); margin-bottom: 0.5rem;"><strong>ABC Construction Co.</strong></p>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">Full-time position available for experienced construction workers. Competitive salary, benefits included.</p>
+                            <p style="color: var(--text-light); font-size: 0.85rem;">📍 Downtown | 💰 ₹15,000-20,000/month</p>
+                        </div>
+                    </div>
+                    <div class="ad-card">
+                        <div style="text-align: left;">
+                            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">🔧 Electrician Needed</h3>
+                            <p style="color: var(--text-dark); margin-bottom: 0.5rem;"><strong>Power Tech Services</strong></p>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">Looking for certified electricians for residential and commercial projects. Flexible hours.</p>
+                            <p style="color: var(--text-light); font-size: 0.85rem;">📍 City Center | 💰 ₹18,000-25,000/month</p>
+                        </div>
+                    </div>
+                    <div class="ad-card">
+                        <div style="text-align: left;">
+                            <h3 style="color: var(--primary-color); margin-bottom: 0.5rem;">🚗 Delivery Driver</h3>
+                            <p style="color: var(--text-dark); margin-bottom: 0.5rem;"><strong>Fast Logistics Ltd.</strong></p>
+                            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 0.5rem;">Immediate openings for delivery drivers with valid license. Part-time and full-time options available.</p>
+                            <p style="color: var(--text-light); font-size: 0.85rem;">📍 Multiple Locations | 💰 ₹12,000-18,000/month</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalJobs">0</div>
+                        <div class="stat-label">Available Jobs</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalSeekers">0</div>
+                        <div class="stat-label">Job Seekers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalProviders">0</div>
+                        <div class="stat-label">Job Providers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="verifiedCount">0</div>
+                        <div class="stat-label">Verified Profiles</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget" onclick="openChatbot()">
+        <div class="chatbot-icon">💬</div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Check authentication
+        if (!authManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        const currentUser = authManager.getCurrentUser();
+
+        // Display verification status
+        function displayVerificationBanner() {
+            const banner = document.getElementById('verificationBanner');
+            const isVerified = currentUser.verified || false;
+            const isPaid = currentUser.paid || false;
+
+            if (!isVerified) {
+                banner.innerHTML = `
+                    <div class="verification-banner warning">
+                        <div class="verification-content">
+                            <h3>⚠️ Profile Not Verified</h3>
+                            <p>Please complete your profile registration to get verified and unlock all features.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="window.location.href='profile.html'">Complete Profile</button>
+                    </div>
+                `;
+            } else if (isVerified && !isPaid) {
+                banner.innerHTML = `
+                    <div class="verification-banner">
+                        <div class="verification-content">
+                            <h3>✅ Profile Verified!</h3>
+                            <p>Your profile is verified. Pay ₹49 to unlock all premium features and get more visibility.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="window.location.href='payment.html'">Pay ₹49 & Unlock</button>
+                    </div>
+                `;
+            } else {
+                banner.innerHTML = `
+                    <div class="verification-banner success">
+                        <div class="verification-content">
+                            <h3>🎉 Premium Member!</h3>
+                            <p>You have full access to all features. Thank you for being a premium member!</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Display quick actions based on role
+        function displayQuickActions() {
+            const grid = document.getElementById('quickActionsGrid');
+            const role = currentUser.role;
+
+            if (role === 'jobSeeker') {
+                grid.innerHTML = `
+                    <a href="location-map.html" class="action-card">
+                        <div class="action-icon">📍</div>
+                        <h4>Find Jobs on Map</h4>
+                        <p>Explore job opportunities near you</p>
+                    </a>
+                    <a href="profile.html" class="action-card">
+                        <div class="action-icon">👤</div>
+                        <h4>View Profile</h4>
+                        <p>Check and edit your profile</p>
+                    </a>
+                    <a href="#" class="action-card" onclick="showJobSuggestions()">
+                        <div class="action-icon">🤖</div>
+                        <h4>AI Job Suggestions</h4>
+                        <p>Get personalized recommendations</p>
+                    </a>
+                `;
+            } else if (role === 'jobProvider') {
+                grid.innerHTML = `
+                    <a href="location-map.html" class="action-card">
+                        <div class="action-icon">📍</div>
+                        <h4>Post a Job</h4>
+                        <p>Add your job listing to the map</p>
+                    </a>
+                    <a href="profile.html" class="action-card">
+                        <div class="action-icon">👤</div>
+                        <h4>View Profile</h4>
+                        <p>Check and edit your business profile</p>
+                    </a>
+                    <a href="#" class="action-card" onclick="createAIPoster()">
+                        <div class="action-icon">🎨</div>
+                        <h4>Create AI Poster</h4>
+                        <p>Generate attractive job posters</p>
+                    </a>
+                `;
+            }
+        }
+
+        // Load statistics
+        function loadStatistics() {
+            const jobs = storageManager.getJobs();
+            const seekers = JSON.parse(localStorage.getItem('jobSeekers') || '[]');
+            const providers = JSON.parse(localStorage.getItem('jobProviders') || '[]');
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const verified = users.filter(u => u.verified).length;
+
+            document.getElementById('totalJobs').textContent = jobs.length;
+            document.getElementById('totalSeekers').textContent = seekers.length;
+            document.getElementById('totalProviders').textContent = providers.length;
+            document.getElementById('verifiedCount').textContent = verified;
+        }
+
+        // Chatbot function
+        function openChatbot() {
+            alert('Chatbot feature coming soon! This will provide 24/7 AI assistance for job search and support.');
+        }
+
+        // Job suggestions for seekers
+        function showJobSuggestions() {
+            if (currentUser.role === 'jobSeeker' && (currentUser.verified && currentUser.paid)) {
+                const profile = storageManager.getJobSeeker(currentUser.email);
+                if (profile) {
+                    alert(`AI Job Suggestions for ${profile.profession}:\n\nBased on your location (${profile.location}) and skills, we found matching opportunities!\n\nVisit the Map page to see jobs near you.`);
+                }
+            } else {
+                alert('Please verify your profile and unlock premium features to get AI job suggestions.');
+                window.location.href = 'payment.html';
+            }
+        }
+
+        // AI Poster creation for providers
+        function createAIPoster() {
+            if (currentUser.role === 'jobProvider' && (currentUser.verified && currentUser.paid)) {
+                alert('AI Poster Creation:\n\nThis feature allows you to create attractive job posters using AI.\n\nFeature coming soon!');
+            } else {
+                alert('Please verify your profile and unlock premium features to create AI posters.');
+                window.location.href = 'payment.html';
+            }
+        }
+
+        // Initialize page
+        displayVerificationBanner();
+        displayQuickActions();
+        loadStatistics();
+    </script>
+</body>
+</html>

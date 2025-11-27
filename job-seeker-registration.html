@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Seeker Registration - Skill Connect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/registration.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Skill Connect</div>
+        </div>
+    </nav>
+
+    <div class="registration-container">
+        <div class="container">
+            <div class="registration-header">
+                <h1>Job Seeker Registration</h1>
+                <p>Complete your profile to find the best job opportunities</p>
+            </div>
+
+            <form id="jobSeekerForm" class="registration-form">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3 class="section-title">Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="profession" class="form-label">Profession *</label>
+                            <select id="profession" name="profession" class="form-control" required>
+                                <option value="">Select Profession</option>
+                                <option value="construction-worker">Construction Worker</option>
+                                <option value="plumber">Plumber</option>
+                                <option value="electrician">Electrician</option>
+                                <option value="carpenter">Carpenter</option>
+                                <option value="painter">Painter</option>
+                                <option value="mason">Mason</option>
+                                <option value="welder">Welder</option>
+                                <option value="mechanic">Mechanic</option>
+                                <option value="driver">Driver</option>
+                                <option value="gardener">Gardener</option>
+                                <option value="security-guard">Security Guard</option>
+                                <option value="cleaner">Cleaner</option>
+                                <option value="cook">Cook</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="educationalQualification" class="form-label">Educational Qualification *</label>
+                            <select id="educationalQualification" name="educationalQualification" class="form-control" required>
+                                <option value="">Select Qualification</option>
+                                <option value="illiterate">Illiterate</option>
+                                <option value="primary">Primary (Class 1-5)</option>
+                                <option value="middle">Middle (Class 6-8)</option>
+                                <option value="secondary">Secondary (Class 10)</option>
+                                <option value="higher-secondary">Higher Secondary (Class 12)</option>
+                                <option value="diploma">Diploma</option>
+                                <option value="graduate">Graduate</option>
+                                <option value="post-graduate">Post Graduate</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Information -->
+                <div class="form-section">
+                    <h3 class="section-title">Location Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location" class="form-label">City/Location *</label>
+                            <input type="text" id="location" name="location" class="form-control" required placeholder="Enter your city">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address" class="form-label">Full Address *</label>
+                            <textarea id="address" name="address" class="form-control" required placeholder="Enter your complete address"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Identification -->
+                <div class="form-section">
+                    <h3 class="section-title">Identification</h3>
+                    <div class="form-group">
+                        <label for="aadharNumber" class="form-label">Aadhar Number *</label>
+                        <input type="text" id="aadharNumber" name="aadharNumber" class="form-control" required placeholder="Enter 12-digit Aadhar number" maxlength="12" pattern="[0-9]{12}">
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="form-section">
+                    <h3 class="section-title">Skills</h3>
+                    <div class="form-group">
+                        <label class="form-label">Add Your Skills</label>
+                        <div class="add-skill-input">
+                            <input type="text" id="skillInput" class="form-control" placeholder="Enter a skill and press Enter">
+                            <button type="button" class="btn btn-primary" id="addSkillBtn">Add</button>
+                        </div>
+                        <div class="skills-container" id="skillsContainer"></div>
+                        <input type="hidden" id="skills" name="skills">
+                    </div>
+                </div>
+
+                <!-- Resume Upload -->
+                <div class="form-section">
+                    <h3 class="section-title">Resume Upload</h3>
+                    <div class="form-group">
+                        <label class="form-label">Upload Your Resume (PDF, DOC, DOCX)</label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <div class="file-upload-icon">📄</div>
+                            <div class="file-upload-text">Drag & drop your resume here</div>
+                            <div class="file-upload-hint">or click to browse</div>
+                            <input type="file" id="resumeFile" name="resume" accept=".pdf,.doc,.docx" style="display: none;">
+                        </div>
+                        <div id="uploadedFileContainer"></div>
+                    </div>
+                </div>
+
+                <!-- About Me -->
+                <div class="form-section">
+                    <h3 class="section-title">About Me</h3>
+                    <div class="form-group">
+                        <label for="aboutMe" class="form-label">Tell us about yourself *</label>
+                        <textarea id="aboutMe" name="aboutMe" class="form-control" required placeholder="Describe your experience, background, and what you're looking for..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="window.location.href='role-selection.html'">Back</button>
+                    <button type="submit" class="btn btn-primary">Submit & Continue</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Check authentication
+        if (!authManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        const currentUser = authManager.getCurrentUser();
+        let skillsList = [];
+        let resumeFile = null;
+        let resumeBase64 = null;
+
+        // Skills management
+        document.getElementById('addSkillBtn').addEventListener('click', addSkill);
+        document.getElementById('skillInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addSkill();
+            }
+        });
+
+        function addSkill() {
+            const skillInput = document.getElementById('skillInput');
+            const skill = skillInput.value.trim();
+            if (skill && !skillsList.includes(skill)) {
+                skillsList.push(skill);
+                updateSkillsDisplay();
+                skillInput.value = '';
+            }
+        }
+
+        function removeSkill(skill) {
+            skillsList = skillsList.filter(s => s !== skill);
+            updateSkillsDisplay();
+        }
+
+        function updateSkillsDisplay() {
+            const container = document.getElementById('skillsContainer');
+            container.innerHTML = '';
+            skillsList.forEach(skill => {
+                const tag = document.createElement('div');
+                tag.className = 'skill-tag';
+                tag.innerHTML = `
+                    ${skill}
+                    <span class="remove-skill" onclick="removeSkill('${skill}')">×</span>
+                `;
+                container.appendChild(tag);
+            });
+            document.getElementById('skills').value = JSON.stringify(skillsList);
+        }
+
+        // File upload handling
+        const fileUploadArea = document.getElementById('fileUploadArea');
+        const resumeFileInput = document.getElementById('resumeFile');
+        const uploadedFileContainer = document.getElementById('uploadedFileContainer');
+
+        fileUploadArea.addEventListener('click', () => resumeFileInput.click());
+        
+        fileUploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.add('dragover');
+        });
+
+        fileUploadArea.addEventListener('dragleave', () => {
+            fileUploadArea.classList.remove('dragover');
+        });
+
+        fileUploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        resumeFileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            if (!allowedTypes.includes(file.type)) {
+                showNotification('Please upload a PDF, DOC, or DOCX file', 'error');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) { // 5MB limit
+                showNotification('File size must be less than 5MB', 'error');
+                return;
+            }
+
+            resumeFile = file;
+            storageManager.saveFile(file, (base64) => {
+                resumeBase64 = base64;
+                displayUploadedFile(file);
+            });
+        }
+
+        function displayUploadedFile(file) {
+            uploadedFileContainer.innerHTML = `
+                <div class="uploaded-file">
+                    <div class="uploaded-file-info">
+                        <span>📄</span>
+                        <div>
+                            <div class="uploaded-file-name">${file.name}</div>
+                            <div class="uploaded-file-size">${(file.size / 1024).toFixed(2)} KB</div>
+                        </div>
+                    </div>
+                    <span class="remove-file" onclick="removeFile()">×</span>
+                </div>
+            `;
+        }
+
+        function removeFile() {
+            resumeFile = null;
+            resumeBase64 = null;
+            resumeFileInput.value = '';
+            uploadedFileContainer.innerHTML = '';
+        }
+
+        // Form submission
+        document.getElementById('jobSeekerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!validateRequiredFields('jobSeekerForm')) {
+                return;
+            }
+
+            // Validate Aadhar
+            const aadhar = document.getElementById('aadharNumber').value.replace(/\D/g, '');
+            if (!validateAadhar(aadhar)) {
+                showNotification('Please enter a valid 12-digit Aadhar number', 'error');
+                return;
+            }
+
+            const jobSeekerData = {
+                email: currentUser.email,
+                profession: document.getElementById('profession').value,
+                educationalQualification: document.getElementById('educationalQualification').value,
+                location: document.getElementById('location').value,
+                address: document.getElementById('address').value,
+                aadharNumber: aadhar,
+                skills: skillsList,
+                resume: resumeBase64,
+                resumeFileName: resumeFile ? resumeFile.name : null,
+                aboutMe: document.getElementById('aboutMe').value,
+                createdAt: new Date().toISOString()
+            };
+
+            storageManager.saveJobSeeker(jobSeekerData);
+            
+            // Verify user profile
+            authManager.verifyUser(currentUser.email);
+
+            showNotification('Profile saved successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+
+
+
+

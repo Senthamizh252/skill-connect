@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Map - Skill Connect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .map-container {
+            min-height: 100vh;
+            background-color: var(--bg-light);
+        }
+
+        .map-header {
+            background-color: var(--bg-white);
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .map-controls {
+            padding: 1.5rem 0;
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-filters {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        #map {
+            width: 100%;
+            height: calc(100vh - 250px);
+            min-height: 500px;
+        }
+
+        .map-error {
+            padding: 3rem;
+            text-align: center;
+            background-color: var(--bg-white);
+            border-radius: var(--border-radius);
+            margin: 2rem;
+        }
+
+        .jobs-list {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--bg-white);
+            max-height: 300px;
+            overflow-y: auto;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .jobs-list.show {
+            display: block;
+        }
+
+        .job-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .job-item:hover {
+            background-color: var(--bg-light);
+        }
+
+        .job-item h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .job-item p {
+            margin: 0.25rem 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .toggle-jobs-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Skill Connect</div>
+            <ul class="navbar-nav">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="location-map.html">Map</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="#" onclick="authManager.logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="map-container">
+        <div class="map-header">
+            <div class="container">
+                <h1>Find Jobs Near You</h1>
+                <p>Explore job opportunities on the interactive map</p>
+            </div>
+        </div>
+
+        <div class="map-controls">
+            <div class="container">
+                <div class="search-filters">
+                    <div class="filter-group">
+                        <label class="form-label">Search</label>
+                        <input type="text" id="searchKeyword" class="form-control" placeholder="Search jobs...">
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Job Type</label>
+                        <select id="filterJobType" class="form-control">
+                            <option value="">All Types</option>
+                            <option value="construction">Construction</option>
+                            <option value="plumbing">Plumbing</option>
+                            <option value="electrical">Electrical</option>
+                            <option value="carpentry">Carpentry</option>
+                            <option value="painting">Painting</option>
+                            <option value="driving">Driving</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" id="filterLocation" class="form-control" placeholder="Enter location...">
+                    </div>
+                    <div class="filter-group">
+                        <button type="button" class="btn btn-primary" onclick="filterJobs()">Filter</button>
+                        <button type="button" class="btn btn-outline" onclick="resetFilters()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Image Section (shown when Google Maps not available) -->
+        <div id="map-image-fallback" style="display: none;">
+            <div class="container" style="padding: 2rem;">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <h3>Job Locations Map</h3>
+                    <p style="color: var(--text-light);">Visual overview of available job opportunities</p>
+                </div>
+                <div style="max-width: 100%; height: 500px; border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--shadow-md); margin: 0 auto;">
+                    <img src="assets/map-image.jpg" alt="Job Locations Map" 
+                         style="width: 100%; height: 100%; object-fit: cover;"
+                         onerror="this.src='https://via.placeholder.com/1200x500/667eea/ffffff?text=Job+Locations+Map'; this.onerror=null;">
+                </div>
+                <p style="margin-top: 1rem; text-align: center; color: var(--text-light);">Interactive map will be available once Google Maps API is configured</p>
+            </div>
+        </div>
+
+        <div id="map"></div>
+
+        <!-- Jobs List (for mobile/alternative view) -->
+        <div class="jobs-list" id="jobsList">
+            <div style="padding: 1rem; background-color: var(--primary-color); color: white; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0;">Available Jobs</h3>
+                <button class="btn btn-outline" style="background: white; color: var(--primary-color);" onclick="toggleJobsList()">Close</button>
+            </div>
+            <div id="jobsListContent"></div>
+        </div>
+
+        <button class="btn btn-primary toggle-jobs-btn" onclick="toggleJobsList()">
+            📋 View Jobs List
+        </button>
+    </div>
+
+    <!-- Google Maps API - Replace YOUR_API_KEY with actual key -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap" async defer></script>
+    
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/map.js"></script>
+    <script>
+        // Check authentication
+        if (!authManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        const currentUser = authManager.getCurrentUser();
+
+        // Initialize map (fallback if Google Maps not loaded)
+        function initMap() {
+            if (typeof google !== 'undefined' && google.maps) {
+                mapManager.initMap('map');
+                document.getElementById('map-image-fallback').style.display = 'none';
+                document.getElementById('map').style.display = 'block';
+            } else {
+                // Show alternative view with map image
+                document.getElementById('map').style.display = 'none';
+                document.getElementById('map-image-fallback').style.display = 'block';
+                loadJobsList();
+            }
+        }
+
+        // Load and display jobs list
+        function loadJobsList() {
+            const jobs = storageManager.getJobs();
+            const container = document.getElementById('jobsListContent');
+            
+            if (jobs.length === 0) {
+                container.innerHTML = `
+                    <div style="padding: 2rem; text-align: center; color: var(--text-light);">
+                        <p>No jobs available yet. Check back soon!</p>
+                        ${currentUser.role === 'jobProvider' ? '<button class="btn btn-primary" onclick="addSampleJob()">Add Sample Job for Demo</button>' : ''}
+                    </div>
+                `;
+            } else {
+                container.innerHTML = jobs.map(job => `
+                    <div class="job-item" onclick="viewJob('${job.id}')">
+                        <h4>${job.title || 'Job Opportunity'}</h4>
+                        <p><strong>Type:</strong> ${job.type || 'N/A'}</p>
+                        <p><strong>Location:</strong> ${job.address || 'N/A'}</p>
+                        <p><strong>Mode:</strong> ${job.hiringMode || 'N/A'}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Filter jobs
+        function filterJobs() {
+            const keyword = document.getElementById('searchKeyword').value;
+            const jobType = document.getElementById('filterJobType').value;
+            const location = document.getElementById('filterLocation').value;
+
+            const filtered = mapManager.filterJobs(keyword, jobType, location);
+            loadJobsList();
+            
+            showNotification(`Found ${filtered.length} job(s)`, 'success');
+        }
+
+        // Reset filters
+        function resetFilters() {
+            document.getElementById('searchKeyword').value = '';
+            document.getElementById('filterJobType').value = '';
+            document.getElementById('filterLocation').value = '';
+            mapManager.loadJobs();
+            loadJobsList();
+        }
+
+        // Toggle jobs list
+        function toggleJobsList() {
+            const list = document.getElementById('jobsList');
+            list.classList.toggle('show');
+            if (list.classList.contains('show')) {
+                loadJobsList();
+            }
+        }
+
+        // View job details
+        function viewJob(jobId) {
+            alert('Job details page would open here. Job ID: ' + jobId);
+        }
+
+        // Add sample job for demo (only for providers)
+        function addSampleJob() {
+            if (currentUser.role !== 'jobProvider') return;
+
+            const provider = storageManager.getJobProvider(currentUser.email);
+            if (!provider) return;
+
+            const jobData = {
+                title: 'Construction Worker Needed',
+                type: provider.jobType || 'construction',
+                hiringMode: provider.hiringMode || 'full-time',
+                address: provider.businessAddress || 'Business Location',
+                description: 'Looking for skilled construction workers',
+                location: {
+                    lat: 28.6139 + (Math.random() - 0.5) * 0.1,
+                    lng: 77.2090 + (Math.random() - 0.5) * 0.1
+                },
+                providerEmail: currentUser.email
+            };
+
+            const job = storageManager.saveJob(jobData);
+            
+            // Update map if initialized
+            if (mapManager.map) {
+                mapManager.loadJobs();
+            }
+            
+            loadJobsList();
+            showNotification('Sample job added!', 'success');
+        }
+
+        // Initialize
+        loadJobsList();
+
+        // If Google Maps API key is set, wait for it to load
+        if (document.querySelector('script[src*="maps.googleapis.com"]')) {
+            // Map will initialize when API loads
+        } else {
+            // Initialize immediately without Google Maps
+            initMap();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Skill Connect</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .profile-container {
+            min-height: 100vh;
+            padding: 2rem 0;
+            background-color: var(--bg-light);
+        }
+
+        .profile-header {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1rem;
+            color: white;
+        }
+
+        .profile-info {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-section:last-child {
+            border-bottom: none;
+        }
+
+        .info-item {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+
+        .info-label {
+            font-weight: 600;
+            width: 200px;
+            color: var(--text-dark);
+        }
+
+        .info-value {
+            flex: 1;
+            color: var(--text-light);
+        }
+
+        .skills-display {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .skill-badge {
+            padding: 6px 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.875rem;
+        }
+
+        .resume-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 8px 16px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            margin-top: 0.5rem;
+        }
+
+        .edit-btn {
+            margin-top: 1rem;
+        }
+
+        .verification-badge {
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="navbar-brand">Skill Connect</div>
+            <ul class="navbar-nav">
+                <li><a href="home.html">Home</a></li>
+                <li><a href="location-map.html">Map</a></li>
+                <li><a href="profile.html">Profile</a></li>
+                <li><a href="payment.html">Payment</a></li>
+                <li><a href="#" onclick="authManager.logout()">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="profile-container">
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <h1 id="profileName">User Profile</h1>
+                <p id="profileEmail"></p>
+                <div id="verificationStatus"></div>
+            </div>
+
+            <div class="profile-info" id="profileInfo">
+                <!-- Profile information will be loaded here -->
+            </div>
+
+            <div style="text-align: center;">
+                <button class="btn btn-primary edit-btn" onclick="editProfile()">Edit Profile</button>
+                <button class="btn btn-outline" onclick="window.location.href='home.html'">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Check authentication
+        if (!authManager.isLoggedIn()) {
+            window.location.href = 'index.html';
+        }
+
+        const currentUser = authManager.getCurrentUser();
+
+        // Load profile data
+        function loadProfile() {
+            const role = currentUser.role;
+            let profile = null;
+            let profileHtml = '';
+
+            if (role === 'jobSeeker') {
+                profile = storageManager.getJobSeeker(currentUser.email);
+                if (profile) {
+                    document.getElementById('profileName').textContent = 'Job Seeker Profile';
+                    document.getElementById('profileAvatar').textContent = '👤';
+                    document.getElementById('profileEmail').textContent = currentUser.email;
+
+                    profileHtml = `
+                        <div class="info-section">
+                            <h3>Personal Information</h3>
+                            <div class="info-item">
+                                <span class="info-label">Profession:</span>
+                                <span class="info-value">${profile.profession || 'Not specified'}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Educational Qualification:</span>
+                                <span class="info-value">${profile.educationalQualification || 'Not specified'}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Aadhar Number:</span>
+                                <span class="info-value">${profile.aadharNumber ? 'XXXX XXXX ' + profile.aadharNumber.slice(-4) : 'Not provided'}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>Location Information</h3>
+                            <div class="info-item">
+                                <span class="info-label">City/Location:</span>
+                                <span class="info-value">${profile.location || 'Not specified'}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Address:</span>
+                                <span class="info-value">${profile.address || 'Not specified'}</span>
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>Skills</h3>
+                            <div class="skills-display">
+                                ${profile.skills && profile.skills.length > 0 
+                                    ? profile.skills.map(skill => `<span class="skill-badge">${skill}</span>`).join('')
+                                    : '<span class="info-value">No skills added yet</span>'}
+                            </div>
+                        </div>
+
+                        <div class="info-section">
+                            <h3>Resume</h3>
+                            ${profile.resumeFileName 
+                                ? `<a href="#" class="resume-download" onclick="downloadResume(event)">
+                                    📄 Download Resume: ${profile.resumeFileName}
+                                </a>`
+                                : '<span class="info-value">No resume uploaded</span>'}
+                        </div>
+
+                        <div class="info-section">
+                            <h3>About Me</h3>
+                            <p class="info-value">${profile.aboutMe || 'No description provided'}</p>
+                        </div>
+                    `;
+                }
+            } else if (role === 'jobProvider') {
+                profile = storageManager.getJobProvider(currentUser.email);
+                if (profile) {
+                    document.getElementById('profileName').textContent = profile.businessName || 'Business Profile';
+                    document.getElementById('profileAvatar').textContent = '🏢';
+                    document.getElementById('profileEmail').textContent = currentUser.email;
+
+                    profileHtml = `
+                        <div class="info-section">
+                            <h3>Business Information</h3>
+                            <div class="info-item">
+                                <span class="info-label">Business Name:</span>
+                                <span class="info-value">${profile.businessName || 'Not specified'}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Business Address:</span>
+                                <span class="info-value">${profile.businessAddress || 'Not specified'}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">City:</span>
+                                <span class="info-value">${profile.businessCity || 'Not specified'}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">State:</span>
+                                <span class="info-value">${profile.businessState || 'Not specified'}</span>
+                            </div>
+                            ${profile.businessType ? `
+                                <div class="info-item">
+                                    <span class="info-label">Business Type:</span>
+                                    <span class="info-value">${profile.businessType}</span>
+                                </div>
+                            ` : ''}
+                            ${profile.yearsInBusiness ? `
+                                <div class="info-item">
+                                    <span class="info-label">Years in Business:</span>
+                                    <span class="info-value">${profile.yearsInBusiness}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="info-section">
+                            <h3>Job Details</h3>
+                            <div class="info-item">
+                                <span class="info-label">Job Type Offered:</span>
+                                <span class="info-value">${profile.jobType || 'Not specified'}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Hiring Mode:</span>
+                                <span class="info-value">${profile.hiringMode || 'Not specified'}</span>
+                            </div>
+                            ${profile.jobDescription ? `
+                                <div class="info-item">
+                                    <span class="info-label">Job Description:</span>
+                                    <span class="info-value">${profile.jobDescription}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="info-section">
+                            <h3>Contact Information</h3>
+                            <div class="info-item">
+                                <span class="info-label">Phone:</span>
+                                <span class="info-value">${profile.contactPhone || 'Not specified'}</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value">${profile.contactEmail || 'Not specified'}</span>
+                            </div>
+                            ${profile.alternatePhone ? `
+                                <div class="info-item">
+                                    <span class="info-label">Alternate Phone:</span>
+                                    <span class="info-value">${profile.alternatePhone}</span>
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+            }
+
+            // Display verification status
+            const verificationHtml = `
+                ${currentUser.verified 
+                    ? '<span class="badge badge-success verification-badge">✅ Verified</span>'
+                    : '<span class="badge badge-warning verification-badge">⚠️ Not Verified</span>'}
+                ${currentUser.paid 
+                    ? '<span class="badge badge-info verification-badge">💰 Premium</span>'
+                    : ''}
+            `;
+            document.getElementById('verificationStatus').innerHTML = verificationHtml;
+
+            if (profile) {
+                document.getElementById('profileInfo').innerHTML = profileHtml;
+            } else {
+                document.getElementById('profileInfo').innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <p>No profile information found. Please complete your registration.</p>
+                        <button class="btn btn-primary" onclick="window.location.href='${role === 'jobSeeker' ? 'job-seeker-registration.html' : 'job-provider-registration.html'}'">
+                            Complete Registration
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Edit profile
+        function editProfile() {
+            const role = currentUser.role;
+            if (role === 'jobSeeker') {
+                window.location.href = 'job-seeker-registration.html';
+            } else if (role === 'jobProvider') {
+                window.location.href = 'job-provider-registration.html';
+            }
+        }
+
+        // Download resume
+        function downloadResume(event) {
+            event.preventDefault();
+            const profile = storageManager.getJobSeeker(currentUser.email);
+            if (profile && profile.resume) {
+                const link = document.createElement('a');
+                link.href = profile.resume;
+                link.download = profile.resumeFileName || 'resume.pdf';
+                link.click();
+            } else {
+                showNotification('Resume not found', 'error');
+            }
+        }
+
+        // Initialize
+        loadProfile();
+    </script>
+</body>
+</html>
+
+
+
+
